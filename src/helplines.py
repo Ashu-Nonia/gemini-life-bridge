@@ -1,4 +1,4 @@
-"""Built-in trusted Indian helpline directory and calm family conversation guide."""
+"""Built-in trusted Indian helpline directory and personal calming guide."""
 
 from src.models import HelplineEntry
 
@@ -48,23 +48,24 @@ TRUSTED_INDIAN_HELPLINES: list[HelplineEntry] = [
 ]
 
 FAMILY_CONVERSATION_GUIDE: dict[str, object] = {
-    "title": "Calm Family Conversation Guide",
-    "subtitle": "How a family member or trusted friend can respond calmly and safely right now.",
+    "title": "Your Personal Calming & Safety Guide",
+    "subtitle": "Take one slow breath—here is how to ground yourself and stay safe right now.",
     "opening_lines": [
-        "\"I can see you are carrying a lot right now. You do not have to handle this alone — I am right here with you.\"",
-        "\"Thank you for telling me. Let's take one slow breath together and figure out the very next safe step.\"",
-        "\"Would it be okay if we call 14416 (Tele-MANAS) together on speaker so a trained person can guide us?\"",
+        "Pause and breathe slowly: inhale for 4 seconds, hold for 2, exhale for 6. You do not have to solve everything tonight.",
+        "What you are feeling right now is heavy, and pausing to ask for help is already a strong first step.",
+        "If you want to text or call someone you trust, you can say: \"I'm feeling really overwhelmed right now and need someone safe to talk to.\"",
     ],
     "do_steps": [
-        "Stay physically present (or stay on the phone) and keep your voice calm, slow, and steady.",
-        "Listen without interrupting, lecturing, or trying to solve everything in five minutes.",
-        "If there is immediate physical danger, overdose, or severe medical symptoms, call 112 right away.",
-        "Gently reduce immediate access to unsafe items, medications, or alcohol/substances if safe to do so.",
-        "Offer practical comfort first: a glass of water, a quiet seat, and help dialing a verified helpline.",
+        "Step away from the stressful space or argument and move to a quiet, well-lit, safe room.",
+        "Drink a glass of water and sit down somewhere comfortable while your body slows down.",
+        "Call 14416 (Tele-MANAS) or 112 right now—a trained, non-judgmental person will listen and guide you step by step.",
+        "Reach out to one trusted friend, relative, or mentor so you do not have to carry this alone tonight.",
+        "Focus only on getting through the next 10 minutes safely—one small step at a time.",
     ],
     "avoid_steps": [
-        "Do not shame, scold, or say things like \"just snap out of it\" or \"others have it worse.\"",
-        "Do not argue or confront someone while they are in acute panic, severe distress, or intoxication.",
-        "Do not promise to keep life-threatening plans a secret — safety comes before secrecy.",
+        "Do not make sudden, permanent decisions while you are in acute emotional pain or panic.",
+        "Do not stay isolated in an unsafe spot or keep sharp/harmful items near you.",
+        "Do not turn to alcohol, substances, or self-harm to numb what you are feeling.",
+        "Do not blame yourself or replay painful arguments—focus only on your immediate safety right now.",
     ],
 }
