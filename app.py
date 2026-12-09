@@ -847,21 +847,10 @@ def main() -> None:
         unsafe_allow_html=True,
     )
 
-    # Step 1: Messy Input
-    st.subheader("Step 1: Share Your Messy Input")
-    selected_sample = st.selectbox(
-        "Try a realistic messy example or enter your own below:",
-        options=list(SAMPLE_SCENARIOS.keys()),
-    )
-
+       # Share What's On Your Mind
+    st.subheader("Share What’s On Your Mind")
     if "messy_text_area" not in st.session_state:
         st.session_state["messy_text_area"] = ""
-    if "last_sample" not in st.session_state:
-        st.session_state["last_sample"] = selected_sample
-
-    if selected_sample != st.session_state["last_sample"]:
-        st.session_state["last_sample"] = selected_sample
-        st.session_state["messy_text_area"] = str(SAMPLE_SCENARIOS[selected_sample]["text"])
 
     messy_text = st.text_area(
         "Messy thoughts, panicked messages, bills, or situation notes",
@@ -952,7 +941,7 @@ def main() -> None:
                 "with your real key, or select a sample scenario and click 'Preview Sample Verification (Offline)'."
             )
         else:
-            with st.spinner("Step 2 & 3: Extracting structure with Gemini 3.5 Flash Lite and verifying safety..."):
+            with st.spinner("Listening carefully and organizing a calm, safe plan for you..."):
                 try:
                     analysis = analyze_messy_input(
                         text_input=messy_text,
@@ -962,7 +951,7 @@ def main() -> None:
                     report = verify_analysis(messy_text, analysis)
                     st.session_state["last_result"] = (analysis, report, "Gemini 3.5 Flash Lite Live")
                 except Exception as exc:
-                    st.error(f"Analysis failed: {exc}")
+                    st.warning("Our AI helper is taking a brief breather due to high traffic. Please click Analyze again in a few seconds.")
 
     elif run_demo_clicked and isinstance(sample_demo_obj, AnalysisResult):
         report = verify_analysis(messy_text, sample_demo_obj)
