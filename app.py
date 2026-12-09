@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 import json
 import mimetypes
 from pathlib import Path
@@ -219,15 +220,90 @@ def _build_theme_css(device_view: str) -> str:
     }}
 
     .stButton > button[kind="secondary"],
-    .stButton > button[data-testid="stBaseButton-secondary"] {{
-        background-color: #FAF8F5 !important;
-        color: #1F2D27 !important;
-        border: 1.5px solid #B8CEC0 !important;
+    .stButton > button[data-testid="stBaseButton-secondary"],
+    button[kind="secondary"],
+    button[data-testid="stBaseButton-secondary"],
+    [data-testid="stFileUploader"] button,
+    [data-testid="stFileUploaderDropzone"] button,
+    .stDownloadButton > button {{
+        background-color: #F3F4F6 !important;
+        color: #1F2937 !important;
+        border: 1.5px solid #D1D5DB !important;
         border-radius: 10px !important;
+        font-weight: 600 !important;
     }}
     .stButton > button[kind="secondary"] *,
-    .stButton > button[data-testid="stBaseButton-secondary"] * {{
-        color: #1F2D27 !important;
+    .stButton > button[data-testid="stBaseButton-secondary"] *,
+    button[kind="secondary"] *,
+    button[data-testid="stBaseButton-secondary"] *,
+    [data-testid="stFileUploader"] button *,
+    [data-testid="stFileUploaderDropzone"] button *,
+    .stDownloadButton > button * {{
+        color: #1F2937 !important;
+    }}
+    .stButton > button[kind="secondary"]:hover,
+    .stButton > button[data-testid="stBaseButton-secondary"]:hover,
+    button[kind="secondary"]:hover,
+    button[data-testid="stBaseButton-secondary"]:hover,
+    [data-testid="stFileUploader"] button:hover,
+    [data-testid="stFileUploaderDropzone"] button:hover,
+    .stDownloadButton > button:hover {{
+        background-color: #E5E7EB !important;
+        color: #1F2937 !important;
+        border-color: #9CA3AF !important;
+    }}
+    .stButton > button[kind="secondary"]:disabled,
+    .stButton > button[data-testid="stBaseButton-secondary"]:disabled {{
+        background-color: #F3F4F6 !important;
+        color: #6B7280 !important;
+        opacity: 0.72 !important;
+    }}
+    .stButton > button[kind="secondary"]:disabled *,
+    .stButton > button[data-testid="stBaseButton-secondary"]:disabled * {{
+        color: #6B7280 !important;
+    }}
+
+    .crisis-alert-box {{
+        background-color: #FEF2F2 !important;
+        color: #991B1B !important;
+        border: 1.5px solid #FCA5A5 !important;
+        border-left: 5px solid #DC2626 !important;
+        border-radius: 12px !important;
+        padding: 1rem 1.15rem !important;
+        margin-bottom: 0.85rem !important;
+        font-weight: 500 !important;
+        line-height: 1.55 !important;
+    }}
+    .crisis-alert-box * {{
+        color: #991B1B !important;
+    }}
+    .safe-alert-box {{
+        background-color: #ECFDF5 !important;
+        color: #065F46 !important;
+        border: 1.5px solid #A7F3D0 !important;
+        border-left: 5px solid #059669 !important;
+        border-radius: 12px !important;
+        padding: 1rem 1.15rem !important;
+        margin-bottom: 0.85rem !important;
+        font-weight: 500 !important;
+        line-height: 1.55 !important;
+    }}
+    .safe-alert-box * {{
+        color: #065F46 !important;
+    }}
+    .situation-alert-box {{
+        background-color: #EFF6FF !important;
+        color: #1E3A8A !important;
+        border: 1.5px solid #BFDBFE !important;
+        border-left: 5px solid #2563EB !important;
+        border-radius: 12px !important;
+        padding: 1rem 1.15rem !important;
+        margin-bottom: 0.5rem !important;
+        font-weight: 500 !important;
+        line-height: 1.55 !important;
+    }}
+    .situation-alert-box * {{
+        color: #1E3A8A !important;
     }}
 
     .hero-card {{
@@ -559,24 +635,28 @@ def _render_helpline_cards(report: VerificationReport) -> None:
         is_rec = helpline.id in recommended_ids
         card_class = "helpline-card recommended" if is_rec else "helpline-card"
         tag = "PRIORITY MATCH" if is_rec else "TRUSTED DIRECTORY"
-        alt_line = f"<div><small>Alt: {helpline.alt_number}</small></div>" if helpline.alt_number else ""
+        alt_line = (
+            f'<div style="font-size:0.82rem;color:#475569;">Alt: {html.escape(helpline.alt_number)}</div>'
+            if helpline.alt_number
+            else ""
+        )
+        card_html = "".join(
+            [
+                f'<div class="{card_class}">',
+                f'<div style="font-size:0.74rem;font-weight:700;color:#b91c1c;margin-bottom:0.2rem;">{tag}</div>',
+                f'<div style="font-size:1.05rem;font-weight:700;color:#0f172a;">{html.escape(helpline.name)}</div>',
+                f'<div class="helpline-number">{html.escape(helpline.number)}</div>',
+                alt_line,
+                '<div style="font-size:0.82rem;color:#475569;margin:0.35rem 0;">',
+                f'<strong>{html.escape(helpline.availability)}</strong> &bull; {html.escape(helpline.cost)}<br/>',
+                f'{html.escape(helpline.coverage)}',
+                '</div>',
+                f'<div style="font-size:0.86rem;color:#1e293b;line-height:1.4;">{html.escape(helpline.description)}</div>',
+                '</div>',
+            ]
+        )
         with col:
-            st.markdown(
-                f"""
-                <div class="{card_class}">
-                    <div style="font-size:0.74rem;font-weight:700;color:#b91c1c;margin-bottom:0.2rem;">{tag}</div>
-                    <div style="font-size:1.05rem;font-weight:700;color:#0f172a;">{helpline.name}</div>
-                    <div class="helpline-number">{helpline.number}</div>
-                    {alt_line}
-                    <div style="font-size:0.82rem;color:#475569;margin:0.35rem 0;">
-                        <strong>{helpline.availability}</strong> • {helpline.cost}<br/>
-                        {helpline.coverage}
-                    </div>
-                    <div style="font-size:0.86rem;color:#1e293b;line-height:1.4;">{helpline.description}</div>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
+            st.markdown(card_html, unsafe_allow_html=True)
 
 
 def _render_family_guide(guide: dict[str, object]) -> None:
@@ -604,17 +684,26 @@ def _render_results(analysis: AnalysisResult, report: VerificationReport, source
     st.markdown(f"### Structured Bridge Output <small style='color:#64748b;'>({source_label})</small>", unsafe_allow_html=True)
 
     # Step 3 Verification Gate appears BEFORE action steps
-    st.markdown(f'<div class="verified-badge">✓ {report.badge_label}</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="verified-badge">✓ {html.escape(report.badge_label)}</div>', unsafe_allow_html=True)
     if report.is_crisis:
-        st.error(report.verification_summary)
+        st.markdown(
+            f'<div class="crisis-alert-box">{html.escape(report.verification_summary)}</div>',
+            unsafe_allow_html=True,
+        )
     else:
-        st.success(report.verification_summary)
+        st.markdown(
+            f'<div class="safe-alert-box">{html.escape(report.verification_summary)}</div>',
+            unsafe_allow_html=True,
+        )
 
     # Situation & Urgency Overview
     top_left, top_right = st.columns([2, 1])
     with top_left:
         st.markdown("**Detected Situation**")
-        st.info(analysis.detected_situation)
+        st.markdown(
+            f'<div class="situation-alert-box">{html.escape(analysis.detected_situation)}</div>',
+            unsafe_allow_html=True,
+        )
     with top_right:
         st.markdown("**Assessed Urgency**")
         st.markdown(_urgency_badge_html(analysis.urgency_level), unsafe_allow_html=True)
@@ -720,23 +809,19 @@ def main() -> None:
         )
 
     st.markdown(
-        """
-        <div class="hero-card">
-            <h1>Gemini Life Bridge: From Chaos to Action</h1>
-            <p>Turn messy handwritten notes, bills, prescriptions, voice recordings, videos, and moments of distress into calm, verified, step-by-step action plans.</p>
-        </div>
-        """,
+        '<div class="hero-card">'
+        '<h1>Gemini Life Bridge: From Chaos to Action</h1>'
+        '<p>Turn messy handwritten notes, bills, prescriptions, voice recordings, videos, and moments of distress into calm, verified, step-by-step action plans.</p>'
+        '</div>',
         unsafe_allow_html=True,
     )
 
     st.markdown(
-        """
-        <div class="step-strip">
-            <span class="step-pill">1. Accept Messy Input (Text, Audio, Video, Notes)</span>
-            <span class="step-pill">2. Gemini 3.5 Flash Lite Structured JSON</span>
-            <span class="step-pill">3. Verify Before Acting (Safety &amp; Cost Gate)</span>
-        </div>
-        """,
+        '<div class="step-strip">'
+        '<span class="step-pill">1. Accept Messy Input (Text, Audio, Video, Notes)</span>'
+        '<span class="step-pill">2. Gemini 3.5 Flash Lite Structured JSON</span>'
+        '<span class="step-pill">3. Verify Before Acting (Safety &amp; Cost Gate)</span>'
+        '</div>',
         unsafe_allow_html=True,
     )
 
