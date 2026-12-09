@@ -924,7 +924,7 @@ def main() -> None:
             use_container_width=True,
         )
     with btn_col2:
-        sample_demo_obj = SAMPLE_SCENARIOS[selected_sample].get("demo_analysis")
+        sample_demo_obj = None
         run_demo_clicked = st.button(
             "Preview Sample Verification (Offline)",
             disabled=sample_demo_obj is None,
