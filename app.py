@@ -91,8 +91,9 @@ def _build_theme_css(device_view: str) -> str:
         f"""
         .main .block-container,
         [data-testid="stMainBlockContainer"] {{
-            max-width: {target_width} !important;
-            width: {target_width} !important;
+            max-width: min({target_width}, 100%) !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
             margin: 1rem auto 2.5rem auto !important;
             background: #FAF8F5 !important;
             border: 1.5px solid #C8D9CE !important;
@@ -107,7 +108,9 @@ def _build_theme_css(device_view: str) -> str:
         [data-testid="stMainBlockContainer"] {
             max-width: 100% !important;
             width: 100% !important;
-            padding: 1.5rem 2.25rem 3rem 2.25rem !important;
+            box-sizing: border-box !important;
+            margin: 0 auto !important;
+            padding: 1.5rem 1.75rem 3rem 1.75rem !important;
         }
         """
     )
@@ -140,6 +143,25 @@ def _build_theme_css(device_view: str) -> str:
 
     return f"""
 <style>
+    html,
+    body,
+    .stApp,
+    section.main,
+    [data-testid="stAppViewContainer"],
+    [data-testid="stMain"] {{
+        overflow-x: hidden !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }}
+    [data-testid="stHorizontalBlock"] {{
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }}
+    [data-testid="column"],
+    [data-testid="stColumn"] {{
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }}
     .stApp {{
         background-color: #EEF4F0 !important;
         background-image:
@@ -859,6 +881,12 @@ def main() -> None:
             recorded_audio = st.audio_input("Record a voice note directly")
         else:
             st.caption("Upload an audio file on the right if voice recording is unavailable.")
+        st.markdown(
+            '<div style="font-size:0.82rem;color:#52635B;margin-top:0.25rem;">'
+            'Tip: Allow browser microphone access to record live, or upload an MP3/WAV voice note on the right.'
+            '</div>',
+            unsafe_allow_html=True,
+        )
 
     with col_up:
         st.markdown("**Upload Handwritten Notes, Bills, Prescriptions, Audio, or Video**")
