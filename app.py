@@ -695,7 +695,7 @@ def _render_family_guide(guide: dict[str, object]) -> None:
             for item in guide.get("avoid_steps", []):
                 st.markdown(f"- {item}")
         with col2:
-            st.markdown("**Calm Next Steps for Family / Friends**")
+            st.markdown("**Safe Steps You Can Take Right Now / Calming Words for Yourself**")
             for step in guide.get("do_steps", []):
                 st.markdown(f"- {step}")
         st.markdown("</div>", unsafe_allow_html=True)
